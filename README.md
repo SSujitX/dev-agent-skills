@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Agent Skills spec](https://img.shields.io/badge/Agent%20Skills-SKILL.md-8A2BE2)](https://agentskills.io/specification)
 [![Validate skills](https://github.com/SSujitX/agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/SSujitX/agent-skills/actions/workflows/validate.yml)
-[![Skills](https://img.shields.io/badge/skills-1-green)](#skills)
+[![Skills](https://img.shields.io/badge/skills-2-green)](#skills)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 [Install](#install) · [Skills](#skills) · [How it works](#how-agent-skills-work) · [Contributing](CONTRIBUTING.md)
@@ -49,6 +49,7 @@ npx skills add SSujitX/agent-skills -a claude-code -a codex -a cursor
 ```text
 /plugin marketplace add SSujitX/agent-skills
 /plugin install security-skills@agent-skills
+/plugin install git-skills@agent-skills
 ```
 
 ### Manual install
@@ -74,6 +75,12 @@ Copy the skill folder itself, not its category folder: `~/.claude/skills/auth-be
 |---|---|---|
 | [**auth-best-practices**](skills/security/auth-best-practices/SKILL.md) | Choose between sessions, JWT, OAuth 2.0 and OpenID Connect, and store tokens safely. Includes decision tables for web, mobile, microservices and "Sign in with Google", a mistakes checklist, and a [browser token storage guide](skills/security/auth-best-practices/references/browser-token-storage.md) with Express + React code for access/refresh tokens, rotation and the Axios 401 interceptor. | login, signup, logout, JWT, localStorage, refresh token, cookies, HttpOnly, SameSite, XSS, CSRF, OAuth, OIDC, PKCE, CORS, MERN |
 
+### Git
+
+| Skill | What it does | Triggers on |
+|---|---|---|
+| [**clean-git-commits**](skills/git/clean-git-commits/SKILL.md) | Commits and pull requests that read like a developer wrote them: one conventional commit per file, short subjects taken from the real diff, and no AI attribution (no Co-authored-by Claude, Cursor, Codex or Copilot trailers, no "Generated with" footers). Ships a [`commit-msg` hook](skills/git/clean-git-commits/scripts/commit-msg) that strips AI trailers from every commit, whichever tool made it. | commit, split commits, commit message, conventional commits, pull request, Co-authored-by, AI attribution |
+
 Have a skill idea? [Open an issue](https://github.com/SSujitX/agent-skills/issues) or send a PR.
 
 ## How Agent Skills work
@@ -94,6 +101,10 @@ agent-skills/
 │           ├── SKILL.md                # required: frontmatter + instructions
 │           └── references/             # optional: loaded on demand
 │               └── browser-token-storage.md
+│   └── git/
+│       └── clean-git-commits/
+│           ├── SKILL.md
+│           └── scripts/commit-msg      # optional: helper scripts
 ├── .claude-plugin/marketplace.json     # Claude Code plugins (one per category)
 ├── template/SKILL.template.md          # starting point for new skills
 ├── scripts/validate-skills.mjs         # spec + repo checks, runs in CI
@@ -119,6 +130,9 @@ Yes. `npx skills add` installs them for every agent it detects, or copy the fold
 **Should I store a JWT in localStorage?**
 Usually not. See [auth-best-practices](skills/security/auth-best-practices/SKILL.md) and its [browser token storage guide](skills/security/auth-best-practices/references/browser-token-storage.md) for what to do instead.
 
+**How do I stop AI agents adding Co-authored-by to my commits?**
+Install [clean-git-commits](skills/git/clean-git-commits/SKILL.md). It tells the agent not to add attribution, lists the settings for Claude Code and Cursor, and includes a `commit-msg` hook that removes AI trailers no matter which tool adds them.
+
 **Sessions or JWT?**
 For most web apps, server-side sessions in a secure cookie. JWT access tokens fit APIs used by mobile apps or multiple services. The skill has a full decision table.
 
@@ -134,4 +148,4 @@ The `auth-best-practices` skill is based on two videos by [Time To Program](http
 
 ---
 
-<sub>Keywords: agent skills, Claude skills, Claude Code skills, Codex skills, Cursor skills, Copilot skills, SKILL.md, AI coding agent, app development, web development, Android, iOS, macOS, authentication, authorization, JWT, OAuth 2.0, OpenID Connect, security best practices.</sub>
+<sub>Keywords: agent skills, Claude skills, Claude Code skills, Codex skills, Cursor skills, Copilot skills, SKILL.md, AI coding agent, app development, web development, Android, iOS, macOS, authentication, authorization, JWT, OAuth 2.0, OpenID Connect, security best practices, git commits, conventional commits, commit messages, Co-authored-by.</sub>
