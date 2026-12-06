@@ -30,25 +30,49 @@
 
 Use the [`skills`](https://github.com/vercel-labs/skills) CLI. It detects your agents and installs into the right folders:
 
+Install every skill in this repo:
+
 ```bash
-# install every skill in this repo
 npx skills add SSujitX/agent-skills
+```
 
-# or pick one skill
+Or install one skill at a time:
+
+```bash
 npx skills add SSujitX/agent-skills --skill auth-best-practices
+```
 
-# install globally (all projects) instead of the current project
+```bash
+npx skills add SSujitX/agent-skills --skill clean-git-commits
+```
+
+Install globally (all projects) instead of the current project:
+
+```bash
 npx skills add SSujitX/agent-skills -g
+```
 
-# target specific agents
+Target specific agents:
+
+```bash
 npx skills add SSujitX/agent-skills -a claude-code -a codex -a cursor
 ```
 
 ### Claude Code plugin marketplace
 
+Add the marketplace:
+
 ```text
 /plugin marketplace add SSujitX/agent-skills
+```
+
+Then install a plugin:
+
+```text
 /plugin install security-skills@agent-skills
+```
+
+```text
 /plugin install git-skills@agent-skills
 ```
 
