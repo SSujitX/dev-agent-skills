@@ -1,13 +1,13 @@
 <div align="center">
 
-# Agent Skills
+# Dev Agent Skills
 
 **Agent Skills for app development: web, Android, iOS and macOS.**<br>
 `SKILL.md` best practices for Claude Code, OpenAI Codex, Cursor, GitHub Copilot and other AI coding agents.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Agent Skills spec](https://img.shields.io/badge/Agent%20Skills-SKILL.md-8A2BE2)](https://agentskills.io/specification)
-[![Validate skills](https://github.com/SSujitX/agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/SSujitX/agent-skills/actions/workflows/validate.yml)
+[![Validate skills](https://github.com/SSujitX/dev-agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/SSujitX/dev-agent-skills/actions/workflows/validate.yml)
 [![Skills](https://img.shields.io/badge/skills-2-green)](#skills)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -17,7 +17,7 @@
 
 ---
 
-**Agent Skills** is a collection of [Agent Skills](https://agentskills.io) for building web, Android, iOS and macOS apps. Each skill is a folder with a `SKILL.md` file. Your coding agent reads the skill's description at startup and loads the full instructions only when a task needs them.
+**Dev Agent Skills** is a collection of [Agent Skills](https://agentskills.io) for building web, Android, iOS and macOS apps. Each skill is a folder with a `SKILL.md` file. Your coding agent reads the skill's description at startup and loads the full instructions only when a task needs them.
 
 - **Agents:** Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, Windsurf and any agent that reads `SKILL.md`
 - **Platforms:** websites, web apps, React, Node/Express, Android, iOS and macOS
@@ -33,29 +33,29 @@ Use the [`skills`](https://github.com/vercel-labs/skills) CLI. It detects your a
 Install every skill in this repo:
 
 ```bash
-npx skills add SSujitX/agent-skills
+npx skills add SSujitX/dev-agent-skills
 ```
 
 Or install one skill at a time:
 
 ```bash
-npx skills add SSujitX/agent-skills --skill auth-best-practices
+npx skills add SSujitX/dev-agent-skills --skill auth-best-practices
 ```
 
 ```bash
-npx skills add SSujitX/agent-skills --skill clean-git-commits
+npx skills add SSujitX/dev-agent-skills --skill clean-git-commits
 ```
 
 Install globally (all projects) instead of the current project:
 
 ```bash
-npx skills add SSujitX/agent-skills -g
+npx skills add SSujitX/dev-agent-skills -g
 ```
 
 Target specific agents:
 
 ```bash
-npx skills add SSujitX/agent-skills -a claude-code -a codex -a cursor
+npx skills add SSujitX/dev-agent-skills -a claude-code -a codex -a cursor
 ```
 
 ### Claude Code plugin marketplace
@@ -63,7 +63,7 @@ npx skills add SSujitX/agent-skills -a claude-code -a codex -a cursor
 Add the marketplace:
 
 ```text
-/plugin marketplace add SSujitX/agent-skills
+/plugin marketplace add SSujitX/dev-agent-skills
 ```
 
 Then install a plugin:
@@ -105,7 +105,7 @@ Copy the skill folder itself, not its category folder: `~/.claude/skills/auth-be
 |---|---|---|
 | [**clean-git-commits**](skills/git/clean-git-commits/SKILL.md) | Commits and pull requests that read like a developer wrote them: one conventional commit per file, short subjects taken from the real diff, and no AI attribution (no Co-authored-by Claude, Cursor, Codex or Copilot trailers, no "Generated with" footers). Ships a [`commit-msg` hook](skills/git/clean-git-commits/scripts/commit-msg) that strips AI trailers from every commit, whichever tool made it. | commit, split commits, commit message, conventional commits, pull request, Co-authored-by, AI attribution |
 
-Have a skill idea? [Open an issue](https://github.com/SSujitX/agent-skills/issues) or send a PR.
+Have a skill idea? [Open an issue](https://github.com/SSujitX/dev-agent-skills/issues) or send a PR.
 
 ## How Agent Skills work
 
@@ -118,7 +118,7 @@ Skills are plain Markdown, so you can read, fork and edit them.
 ## Repository structure
 
 ```text
-agent-skills/
+dev-agent-skills/
 ├── skills/
 │   └── security/                       # one folder per category
 │       └── auth-best-practices/        # one folder per skill (folder name = skill name)
