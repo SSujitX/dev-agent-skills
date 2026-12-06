@@ -11,7 +11,7 @@
 [![Skills](https://img.shields.io/badge/skills-2-green)](#skills)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[Install](#install) · [Skills](#skills) · [How it works](#how-agent-skills-work) · [Contributing](CONTRIBUTING.md)
+[Install](#install) · [Update](#update) · [Skills](#skills) · [How it works](#how-agent-skills-work) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -90,6 +90,44 @@ Copy a skill folder (for example `skills/security/auth-best-practices`) into you
 | Windsurf | `.windsurf/skills/` | `~/.codeium/windsurf/skills/` |
 
 Copy the skill folder itself, not its category folder: `~/.claude/skills/auth-best-practices/SKILL.md`.
+
+## Update
+
+### All agents
+
+Update every installed skill to the latest version:
+
+```bash
+npx skills update
+```
+
+Update globally installed skills only:
+
+```bash
+npx skills update -g
+```
+
+`update` refreshes skills you already have. To get a skill that was added to the repo later, install it once with `npx skills add SSujitX/dev-agent-skills --skill <skill-name>`.
+
+### Claude Code plugins
+
+Fetch the latest version of the marketplace:
+
+```text
+/plugin marketplace update dev-agent-skills
+```
+
+Then update each plugin:
+
+```text
+/plugin update security-skills@dev-agent-skills
+```
+
+```text
+/plugin update git-skills@dev-agent-skills
+```
+
+Restart Claude Code to load the updated skills. From a terminal, use the same commands with `claude plugin` instead of `/plugin`.
 
 ## Skills
 
