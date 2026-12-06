@@ -17,6 +17,15 @@
       "skills": [
         "./skills/security/auth-best-practices"
       ]
+    },
+    {
+      "name": "git-skills",
+      "description": "Git workflow skills: clean conventional commits, one per file, with no AI co-author trailers or generated-with footers.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/git/clean-git-commits"
+      ]
     }
   ]
 }
