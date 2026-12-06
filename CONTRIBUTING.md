@@ -1,4 +1,4 @@
-# Contributing to Agent Skills
+# Contributing to Dev Agent Skills
 
 Thanks for helping! This repo collects [Agent Skills](https://agentskills.io) for app development (web, Android, iOS, macOS). Every skill must work in Claude Code, Codex, Cursor and any other agent that reads `SKILL.md`.
 
