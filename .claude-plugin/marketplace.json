@@ -1,0 +1,22 @@
+{
+  "name": "agent-skills",
+  "owner": {
+    "name": "Sujit Biswas",
+    "url": "https://github.com/SSujitX"
+  },
+  "metadata": {
+    "description": "Agent Skills for app development across web, Android, iOS and macOS: auth, security, design, frontend and more.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "security-skills",
+      "description": "Authentication, authorization and app security best practices: sessions vs JWT vs OAuth 2.0 vs OpenID Connect, token storage, refresh token rotation, XSS and CSRF defenses.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/security/auth-best-practices"
+      ]
+    }
+  ]
+}
