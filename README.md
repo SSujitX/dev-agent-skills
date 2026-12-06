@@ -69,11 +69,11 @@ Add the marketplace:
 Then install a plugin:
 
 ```text
-/plugin install security-skills@ssujitx-agent-skills
+/plugin install security-skills@dev-agent-skills
 ```
 
 ```text
-/plugin install git-skills@ssujitx-agent-skills
+/plugin install git-skills@dev-agent-skills
 ```
 
 ### Manual install
