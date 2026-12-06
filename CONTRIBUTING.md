@@ -4,7 +4,7 @@ Thanks for helping! This repo collects [Agent Skills](https://agentskills.io) fo
 
 ## Add a skill
 
-1. **Pick a category** under `skills/`: `security`, `design`, `web`, `android`, `apple`, `backend`, or propose a new one.
+1. **Pick a category** under `skills/`: `security`, `git`, `design`, `web`, `android`, `apple`, `backend`, or propose a new one.
 2. **Copy the template**:
    ```bash
    mkdir -p skills/<category>/<skill-name>
